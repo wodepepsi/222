@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Miss Luo\\.ohos\\config\\default_answer_5WqmHUTTQs3TzSfixAMEziiqvljfVn4ZCfD7DTZ5-8E=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001AB93015DF69318F587344EC832821F6593D171A2ED26F91C7D69638CEC322F10F8F94A747015D",
+          "profile": "C:\\Users\\Miss Luo\\.ohos\\config\\default_answer_5WqmHUTTQs3TzSfixAMEziiqvljfVn4ZCfD7DTZ5-8E=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Miss Luo\\.ohos\\config\\default_answer_5WqmHUTTQs3TzSfixAMEziiqvljfVn4ZCfD7DTZ5-8E=.p12",
+          "storePassword": "0000001A59F050F524B6F1FC8F85A6887F031B173E5D230922764DD152C8113F41E091DDD78985F01D50"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.2(22)",
+        "compatibleSdkVersion": "6.0.0(20)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

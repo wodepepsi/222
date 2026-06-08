@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "ohos-module-entry": {
+    "SELECT_TARGET": "default",
+    "MODULE_BUILD_DIR": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build",
+    "TARGETS": {
+      "default": {
+        "SOURCE_ROOT": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\src\\main",
+        "RESOURCES_PATH": [
+          "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\src\\main\\resources"
+        ],
+        "BUILD_PATH": {
+          "OUTPUT_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\outputs\\default",
+          "INTERMEDIA_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates",
+          "JS_ASSETS_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\loader_out\\default",
+          "JS_LITE_ASSETS_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\loader_out_lite\\default",
+          "RES_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\res\\default",
+          "RES_PROFILE_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\res\\default\\resources\\base\\profile",
+          "ETS_SUPER_VISUAL_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\cache\\default\\default@CompileArkTS\\esmodule",
+          "JS_SUPER_VISUAL_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\cache\\default\\default@CompileJS\\jsbundle",
+          "WORKER_LOADER": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\loader\\default\\loader.json",
+          "MANIFEST_JSON": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\manifest\\default",
+          "OUTPUT_METADATA_JSON": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\hap_metadata\\default\\output_metadata.json",
+          "SOURCE_MAP_DIR": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\source_map\\default"
+        },
+        "BUILD_OPTION": {
+          "debuggable": true
+        }
+      },
+      "ohosTest": {
+        "SOURCE_ROOT": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\src\\ohosTest",
+        "RESOURCES_PATH": [
+          "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\src\\ohosTest\\resources"
+        ],
+        "BUILD_PATH": {
+          "OUTPUT_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\outputs\\ohosTest",
+          "INTERMEDIA_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates",
+          "JS_ASSETS_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\loader_out\\ohosTest",
+          "JS_LITE_ASSETS_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\loader_out_lite\\ohosTest",
+          "RES_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\res\\ohosTest",
+          "RES_PROFILE_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\res\\ohosTest\\resources\\base\\profile",
+          "ETS_SUPER_VISUAL_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\cache\\ohosTest\\ohosTest@OhosTestCompileArkTS\\esmodule",
+          "JS_SUPER_VISUAL_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\cache\\ohosTest\\ohosTest@OhosTestCompileJS\\jsbundle",
+          "WORKER_LOADER": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\loader\\ohosTest\\loader.json",
+          "MANIFEST_JSON": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\manifest\\ohosTest",
+          "OUTPUT_METADATA_JSON": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\hap_metadata\\ohosTest\\output_metadata.json",
+          "SOURCE_MAP_DIR": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry\\build\\default\\intermediates\\source_map\\ohosTest"
+        },
+        "BUILD_OPTION": {
+          "debuggable": true
+        }
+      }
+    },
+    "BUILD_OPTION": {
+      "default-default": {
+        "debuggable": true,
+        "copyFrom": "default",
+        "strictMode": {
+          "caseSensitiveCheck": true,
+          "useNormalizedOHMUrl": true
+        },
+        "resOptions": {
+          "copyCodeResource": {
+            "enable": false
+          }
+        },
+        "externalNativeOptions": {
+          "path": "./src/main/cpp/CMakeLists.txt",
+          "arguments": "",
+          "cppFlags": "",
+          "abiFilters": [
+            "arm64-v8a",
+            "x86_64"
+          ]
+        },
+        "name": "debug"
+      }
+    },
+    "BUILD_PROFILE_OPT": {
+      "apiType": "stageMode",
+      "buildOption": {
+        "resOptions": {
+          "copyCodeResource": {
+            "enable": false
+          }
+        },
+        "externalNativeOptions": {
+          "path": "./src/main/cpp/CMakeLists.txt",
+          "arguments": "",
+          "cppFlags": "",
+          "abiFilters": [
+            "arm64-v8a",
+            "x86_64"
+          ]
+        }
+      },
+      "buildOptionSet": [
+        {
+          "name": "release",
+          "arkOptions": {
+            "obfuscation": {
+              "ruleOptions": {
+                "enable": false,
+                "files": [
+                  "./obfuscation-rules.txt"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "debug"
+        }
+      ],
+      "targets": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "ohosTest"
+        }
+      ]
+    },
+    "BUILD_CACHE_DIR": ""
+  },
+  "ohos-project": {
+    "SELECT_PRODUCT_NAME": "default",
+    "MODULE_BUILD_DIR": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\build",
+    "BUNDLE_NAME": "com.yantitong.quiz408",
+    "VERSION_CODE": 1000000,
+    "VERSION_NAME": "1.0.0",
+    "BUILD_PATH": {
+      "OUTPUT_PATH": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\build\\outputs\\default"
+    },
+    "MODULES": [
+      {
+        "name": "entry",
+        "srcPath": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer\\entry",
+        "targets": [
+          {
+            "name": "default",
+            "applyToProducts": [
+              "default"
+            ]
+          }
+        ],
+        "belongProjectPath": "D:\\Soft\\Huawei\\Harmony\\Projects\\answer"
+      }
+    ],
+    "PROFILE_OPT": {
+      "app": {
+        "signingConfigs": [
+          {
+            "name": "default",
+            "type": "HarmonyOS",
+            "material": {
+              "certpath": "C:\\Users\\Miss Luo\\.ohos\\config\\default_answer_5WqmHUTTQs3TzSfixAMEziiqvljfVn4ZCfD7DTZ5-8E=.cer",
+              "keyAlias": "debugKey",
+              "keyPassword": "0000001AB93015DF69318F587344EC832821F6593D171A2ED26F91C7D69638CEC322F10F8F94A747015D",
+              "profile": "C:\\Users\\Miss Luo\\.ohos\\config\\default_answer_5WqmHUTTQs3TzSfixAMEziiqvljfVn4ZCfD7DTZ5-8E=.p7b",
+              "signAlg": "SHA256withECDSA",
+              "storeFile": "C:\\Users\\Miss Luo\\.ohos\\config\\default_answer_5WqmHUTTQs3TzSfixAMEziiqvljfVn4ZCfD7DTZ5-8E=.p12",
+              "storePassword": "0000001A59F050F524B6F1FC8F85A6887F031B173E5D230922764DD152C8113F41E091DDD78985F01D50"
+            }
+          }
+        ],
+        "products": [
+          {
+            "name": "default",
+            "signingConfig": "default",
+            "targetSdkVersion": "6.0.2(22)",
+            "compatibleSdkVersion": "6.0.0(20)",
+            "runtimeOS": "HarmonyOS",
+            "buildOption": {
+              "strictMode": {
+                "caseSensitiveCheck": true,
+                "useNormalizedOHMUrl": true
+              }
+            }
+          }
+        ],
+        "buildModeSet": [
+          {
+            "name": "debug"
+          },
+          {
+            "name": "release"
+          }
+        ]
+      },
+      "modules": [
+        {
+          "name": "entry",
+          "srcPath": "./entry",
+          "targets": [
+            {
+              "name": "default",
+              "applyToProducts": [
+                "default"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "CONFIG_PROPERTIES": {
+      "enableSignTask": true,
+      "skipNativeIncremental": false,
+      "hvigor.keepDependency": true
+    },
+    "OVERALL_PROJECT_PATHS": [
+      "D:\\Soft\\Huawei\\Harmony\\Projects\\answer"
+    ],
+    "BUILD_CACHE_DIR": ""
+  }
+}

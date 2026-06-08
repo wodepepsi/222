@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>408 答题系统后台管理</title>
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #dbeafe;
+      --primary: #1d4ed8;
+      --primary-dark: #0f172a;
+      --green: #047857;
+      --red: #b42318;
+      --amber: #b45309;
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.24), transparent 34rem),
+        linear-gradient(135deg, #f8fbff 0%, var(--bg) 100%);
+    }
+
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .hero {
+      padding: 26px;
+      border-radius: 28px;
+      color: #fff;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #38bdf8 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      color: #dbeafe;
+      line-height: 1.8;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 18px;
+      padding: 10px;
+      border: 1px solid rgba(219, 234, 254, 0.88);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav a {
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: #334155;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat strong {
+      font-size: 28px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 92px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .hint {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      color: var(--text);
+      background: #f8fafc;
+      font: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 16px;
+      color: #fff;
+      background: var(--primary);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      color: var(--text);
+      background: #e2e8f0;
+    }
+
+    button.danger {
+      background: var(--red);
+    }
+
+    button.success {
+      background: var(--green);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .step {
+      padding: 16px;
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #1d4ed8;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .notice {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border: 1px solid #fed7aa;
+      border-radius: 16px;
+      color: #9a3412;
+      background: #fff7ed;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .qpack-panel {
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+    }
+
+    .qpack-panel h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .qpack-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .qpack-panel .primary-action {
+      background: var(--primary-dark);
+    }
+
+    .paper-builder {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+    }
+
+    .paper-builder-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .selected-question-list {
+      display: grid;
+      gap: 8px;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .selected-question {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      padding: 10px;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .selected-question strong {
+      color: var(--primary);
+    }
+
+    .selected-question p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .selected-question small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    button.tiny {
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+      align-items: end;
+    }
+
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty {
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    th {
+      color: #475569;
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+
+    td .question {
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--primary);
+      background: #dbeafe;
+      white-space: nowrap;
+    }
+
+    .message {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      color: #075985;
+      background: #e0f2fe;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .message.error {
+      color: var(--red);
+      background: #fff1f2;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .layout,
+      .workflow,
+      .filters,
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <h1>408 答题系统后台管理</h1>
+      <p>用于维护电脑端 SQLite 数据库中的用户、题库、作答记录和错题统计。手机端 App 面向学生训练使用，题库导入、压缩题库和数据维护统一在本后台完成。</p>
+      <div class="toolbar">
+        <span class="pill" id="apiBase">API: 当前服务</span>
+        <span class="pill" id="dbPath">数据库路径读取中</span>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="后台菜单">
+      <a href="#overview">数据概览</a>
+      <a href="#questionEditor">题库维护</a>
+      <a href="#questionList">题库列表</a>
+      <a href="#paperSetEditor">固定试卷</a>
+      <a href="#userOverview">用户成绩</a>
+      <a href="#recordOverview">作答记录</a>
+      <a href="#wrongOverview">错题统计</a>
+    </nav>
+
+    <section class="grid" id="overview">
+      <div class="stat"><small>题库题量</small><strong id="questionCount">0</strong></div>
+      <div class="stat"><small>用户数量</small><strong id="userCount">0</strong></div>
+      <div class="stat"><small>作答记录</small><strong id="recordCount">0</strong></div>
+      <div class="stat"><small>错题数量</small><strong id="wrongQuestionCount">0</strong></div>
+    </section>
+
+    <section class="workflow">
+      <div class="step">
+        <strong>1. 管理 408 题库</strong>
+        <span>通过单题录入、JSON 批量导入或二进制 .qpack 压缩包维护科目、难度、知识点和解析。</span>
+      </div>
+      <div class="step">
+        <strong>2. 手机端训练</strong>
+        <span>学生在 App 中用昵称登录，选择随机卷或专项卷作答，系统自动提交成绩和错题明细。</span>
+      </div>
+      <div class="step">
+        <strong>3. 复盘学习数据</strong>
+        <span>后台查看用户、成绩、错题和题库规模，用于体现系统具备真实管理、训练留存和复盘能力。</span>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="card" id="questionEditor">
+        <h2>题库维护</h2>
+        <p class="hint">支持单题新增/覆盖，也支持粘贴 JSON 数组增量添加或整体替换。日常补题优先使用增量添加，正式换库再使用替换题库。</p>
+        <div class="notice">注意：增量添加不会清空原题库，同 ID 题目会被覆盖；替换题库会清空当前全部题目后重新导入。正式替换前建议先导出当前题库备份。</div>
+        <div class="row">
+          <div>
+            <label for="qid">题号 ID</label>
+            <input id="qid" type="number" min="1" placeholder="例如 1001">
+          </div>
+          <div>
+            <label for="answer">正确答案</label>
+            <select id="answer">
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+            </select>
+          </div>
+        </div>
+        <label for="question">题干</label>
+        <textarea id="question" placeholder="输入 408 单选题题干"></textarea>
+        <div class="row">
+          <div><label for="optionA">选项 A</label><input id="optionA"></div>
+          <div><label for="optionB">选项 B</label><input id="optionB"></div>
+          <div><label for="optionC">选项 C</label><input id="optionC"></div>
+          <div><label for="optionD">选项 D</label><input id="optionD"></div>
+        </div>
+        <div class="row">
+          <div><label for="category">科目</label><input id="category" placeholder="数据结构 / 操作系统"></div>
+          <div><label for="difficulty">难度</label><input id="difficulty" placeholder="基础 / 中等 / 困难"></div>
+          <div><label for="knowledgePoint">知识点</label><input id="knowledgePoint" placeholder="例如 二叉树遍历"></div>
+          <div><label for="year">年份</label><input id="year" placeholder="例如 2024"></div>
+        </div>
+        <label for="source">来源</label>
+        <input id="source" placeholder="例如 408 真题 / 模拟题">
+        <label for="analysis">解析</label>
+        <textarea id="analysis" placeholder="输入答案解析"></textarea>
+        <div class="actions">
+          <button class="success" onclick="saveQuestion()">保存单题</button>
+          <button class="secondary" onclick="resetQuestionForm()">清空表单</button>
+          <button onclick="loadQuestions()">刷新题库列表</button>
+        </div>
+
+        <label for="bulkJson">批量导入 JSON</label>
+        <textarea id="bulkJson" placeholder='粘贴题目数组，例如 [{"id":1,"question":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"answer":"A"}]'></textarea>
+        <div class="actions">
+          <button class="success" onclick="appendQuestions()">增量添加到题库</button>
+          <button onclick="importQuestions()">替换整个题库</button>
+          <button class="danger" onclick="clearQuestions()">清空题库</button>
+        </div>
+        <div class="qpack-panel">
+          <h3>压缩题库交付</h3>
+          <p>正式推荐使用二进制 <strong>.qpack</strong> 文件，避免 base64 和 JSON 外壳带来的额外体积；旧版 <strong>.qpack.json</strong> 仅作为兼容格式保留。</p>
+          <label for="qpackFile">压缩题库文件</label>
+          <input id="qpackFile" type="file" accept=".qpack,.qpack.json,.json">
+          <div class="actions">
+            <button class="primary-action" onclick="exportQpackBinaryQuestions()">导出二进制 .qpack</button>
+            <button class="secondary" onclick="exportQpackQuestions()">导出旧版 .qpack.json</button>
+            <button class="success" onclick="importQpackQuestions(false)">增量导入压缩题库</button>
+            <button onclick="importQpackQuestions(true)">替换为压缩题库</button>
+          </div>
+        </div>
+        <div id="questionMessage" class="message" hidden></div>
+      </div>
+
+      <div class="card" id="userEditor">
+        <h2>用户维护</h2>
+        <p class="hint">当前 App 使用昵称作为用户标识。后台可维护昵称备注，并结合成绩记录查看训练情况。</p>
+        <label for="nickname">昵称</label>
+        <input id="nickname" placeholder="例如 刘同学">
+        <label for="note">备注</label>
+        <input id="note" placeholder="例如 408 备考用户">
+        <div class="actions">
+          <button class="success" onclick="saveUser()">保存用户</button>
+          <button onclick="loadUsers()">刷新用户</button>
+        </div>
+        <div id="userMessage" class="message" hidden></div>
+      </div>
+    </section>
+
+    <section class="card" id="questionList" style="margin-top:18px">
+      <h2>题库列表</h2>
+      <p class="hint">用于确认当前后端题库内容。大题库场景下建议使用关键词、科目、难度和知识点筛选，列表按分页加载，避免一次性渲染全部题目。</p>
+      <div class="filters">
+        <div>
+          <label for="filterKeyword">关键词</label>
+          <input id="filterKeyword" placeholder="题干 / 选项 / 解析 / 来源">
+        </div>
+        <div>
+          <label for="filterCategory">科目</label>
+          <select id="filterCategory"><option value="">全部科目</option></select>
+        </div>
+        <div>
+          <label for="filterDifficulty">难度</label>
+          <select id="filterDifficulty"><option value="">全部难度</option></select>
+        </div>
+        <div>
+          <label for="filterKnowledgePoint">知识点</label>
+          <select id="filterKnowledgePoint"><option value="">全部知识点</option></select>
+        </div>
+        <div>
+          <label for="pageSize">每页数量</label>
+          <select id="pageSize">
+            <option value="20">20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button onclick="applyQuestionFilters()">查询题库</button>
+        <button class="secondary" onclick="resetQuestionFilters()">重置筛选</button>
+        <button class="secondary" onclick="exportQuestions()">导出当前筛选题库</button>
+        <button class="success" onclick="addCheckedQuestionsToPaperSet()">将勾选题目加入试卷</button>
+        <button class="secondary" onclick="toggleCurrentPageQuestions(true)">勾选本页</button>
+        <button class="secondary" onclick="toggleCurrentPageQuestions(false)">取消本页</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>选择</th>
+              <th>ID</th>
+              <th>题干</th>
+              <th>答案</th>
+              <th>科目</th>
+              <th>难度</th>
+              <th>知识点</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="questionRows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="questionPageInfo">第 1 / 1 页，共 0 题</span>
+        <div class="actions" style="margin-top:0">
+          <button class="secondary" onclick="prevQuestionPage()">上一页</button>
+          <button class="secondary" onclick="nextQuestionPage()">下一页</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="paperSetEditor" style="margin-top:18px">
+      <h2>固定试卷管理</h2>
+      <p class="hint">用于创建后台固定试卷。管理员可以先在题库列表筛选题目并批量加入试卷，也可以直接粘贴题号列表。手机端试卷中心会优先展示这里保存的固定试卷。</p>
+      <div class="row">
+        <div>
+          <label for="paperSetTitle">试卷名称</label>
+          <input id="paperSetTitle" placeholder="例如 408 基础模拟卷 A">
+        </div>
+        <div>
+          <label for="paperSetId">试卷ID</label>
+          <input id="paperSetId" placeholder="新建时留空，编辑时自动填充" disabled>
+        </div>
+      </div>
+      <label for="paperSetDescription">试卷说明</label>
+      <input id="paperSetDescription" placeholder="例如 四科基础题混合训练，适合阶段复盘">
+      <div class="paper-builder">
+        <div class="paper-builder-head">
+          <strong>已选题目 <span id="paperSetSelectedCount">0</span> 题</strong>
+          <span>从上方题库列表筛选后勾选题目，再点击“将勾选题目加入试卷”。</span>
+        </div>
+        <div id="paperSetSelectedQuestions" class="selected-question-list">
+          <div class="empty">暂未选择题目</div>
+        </div>
+      </div>
+      <label for="paperSetQuestionIds">高级题号编辑</label>
+      <textarea id="paperSetQuestionIds" placeholder="可选：输入题号，支持逗号、空格或换行分隔，例如 9101,9102,9201"></textarea>
+      <div class="actions">
+        <button class="success" onclick="savePaperSet()">保存固定试卷</button>
+        <button class="secondary" onclick="resetPaperSetForm()">清空试卷表单</button>
+        <button onclick="loadPaperSets()">刷新试卷列表</button>
+      </div>
+      <div id="paperSetMessage" class="message" hidden></div>
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead>
+            <tr>
+              <th>试卷ID</th>
+              <th>试卷名称</th>
+              <th>说明</th>
+              <th>题数</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="paperSetRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="userOverview" style="margin-top:18px">
+      <h2>用户与成绩概览</h2>
+      <p class="hint">用户表负责维护昵称与备注；成绩统计来自 App 提交到后端的作答记录。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>用户ID</th>
+              <th>昵称</th>
+              <th>登录方式</th>
+              <th>备注</th>
+              <th>作答次数</th>
+              <th>最高分</th>
+              <th>最近提交</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="recordOverview" style="margin-top:18px">
+      <h2>作答记录</h2>
+      <p class="hint">按提交时间展示 App 上传到后端的训练记录，可用于证明系统具备多人训练、成绩留存和复盘数据来源。</p>
+      <div class="filters">
+        <div>
+          <label for="recordKeyword">用户昵称</label>
+          <input id="recordKeyword" placeholder="按昵称筛选">
+        </div>
+        <div>
+          <label for="recordPageSize">每页数量</label>
+          <select id="recordPageSize">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button onclick="applyRecordFilters()">查询记录</button>
+        <button class="secondary" onclick="resetRecordFilters()">重置</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>记录ID</th>
+              <th>用户</th>
+              <th>题数</th>
+              <th>正确</th>
+              <th>错误</th>
+              <th>未答</th>
+              <th>分数</th>
+              <th>提交时间</th>
+            </tr>
+          </thead>
+          <tbody id="recordRows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="recordPageInfo">第 1 / 1 页，共 0 条</span>
+        <div class="actions" style="margin-top:0">
+          <button class="secondary" onclick="prevRecordPage()">上一页</button>
+          <button class="secondary" onclick="nextRecordPage()">下一页</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="wrongOverview" style="margin-top:18px">
+      <h2>错题统计</h2>
+      <p class="hint">按题目汇总错误次数和涉及用户数，帮助定位高频薄弱题、薄弱科目和薄弱知识点。</p>
+      <div class="filters">
+        <div>
+          <label for="wrongKeyword">关键词</label>
+          <input id="wrongKeyword" placeholder="题干 / 知识点 / 来源">
+        </div>
+        <div>
+          <label for="wrongCategory">科目</label>
+          <select id="wrongCategory"><option value="">全部科目</option></select>
+        </div>
+        <div>
+          <label for="wrongPageSize">每页数量</label>
+          <select id="wrongPageSize">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button onclick="applyWrongFilters()">查询错题</button>
+        <button class="secondary" onclick="resetWrongFilters()">重置</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>题号</th>
+              <th>题干</th>
+              <th>科目</th>
+              <th>难度</th>
+              <th>知识点</th>
+              <th>错题次数</th>
+              <th>错误用户</th>
+              <th>最近出现</th>
+            </tr>
+          </thead>
+          <tbody id="wrongRows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="wrongPageInfo">第 1 / 1 页，共 0 题</span>
+        <div class="actions" style="margin-top:0">
+          <button class="secondary" onclick="prevWrongPage()">上一页</button>
+          <button class="secondary" onclick="nextWrongPage()">下一页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const questionState = {
+      page: 1,
+      pageSize: 20,
+      totalPages: 1,
+      totalCount: 0
+    };
+    const recordState = {
+      page: 1,
+      pageSize: 10,
+      totalPages: 1,
+      totalCount: 0
+    };
+    const wrongState = {
+      page: 1,
+      pageSize: 10,
+      totalPages: 1,
+      totalCount: 0
+    };
+    let paperSetCache = [];
+    let paperSetSelectedQuestions = [];
+
+    function showMessage(id, text, isError = false) {
+      const node = $(id);
+      node.hidden = false;
+      node.textContent = text;
+      node.className = isError ? 'message error' : 'message';
+    }
+
+    async function request(path, options = {}) {
+      const response = await fetch(path, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        throw new Error(payload.error || JSON.stringify(payload));
+      }
+      return payload;
+    }
+
+    function questionPayloadFromForm() {
+      return {
+        id: Number($('qid').value),
+        question: $('question').value,
+        options: {
+          A: $('optionA').value,
+          B: $('optionB').value,
+          C: $('optionC').value,
+          D: $('optionD').value
+        },
+        answer: $('answer').value,
+        analysis: $('analysis').value,
+        year: $('year').value,
+        category: $('category').value,
+        difficulty: $('difficulty').value,
+        knowledgePoint: $('knowledgePoint').value,
+        source: $('source').value
+      };
+    }
+
+    function resetQuestionForm() {
+      ['qid', 'question', 'optionA', 'optionB', 'optionC', 'optionD', 'analysis', 'year', 'category', 'difficulty', 'knowledgePoint', 'source'].forEach((id) => {
+        $(id).value = '';
+      });
+      $('answer').value = 'A';
+    }
+
+    function fillQuestionForm(item) {
+      $('qid').value = item.id;
+      $('question').value = item.question;
+      $('optionA').value = item.options.A;
+      $('optionB').value = item.options.B;
+      $('optionC').value = item.options.C;
+      $('optionD').value = item.options.D;
+      $('answer').value = item.answer;
+      $('analysis').value = item.analysis || '';
+      $('year').value = item.year || '';
+      $('category').value = item.category || '';
+      $('difficulty').value = item.difficulty || '';
+      $('knowledgePoint').value = item.knowledgePoint || '';
+      $('source').value = item.source || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function loadSummary() {
+      const data = await request('/api/admin/summary');
+      $('questionCount').textContent = data.questionCount;
+      $('userCount').textContent = data.userCount;
+      $('recordCount').textContent = data.recordCount;
+      $('wrongQuestionCount').textContent = data.wrongQuestionCount;
+      $('dbPath').textContent = `数据库：${data.dbPath}`;
+    }
+
+    function currentQuestionQuery() {
+      const params = new URLSearchParams();
+      const keyword = $('filterKeyword').value.trim();
+      const category = $('filterCategory').value;
+      const difficulty = $('filterDifficulty').value;
+      const knowledgePoint = $('filterKnowledgePoint').value;
+      questionState.pageSize = Number($('pageSize').value || 20);
+      params.set('page', String(questionState.page));
+      params.set('pageSize', String(questionState.pageSize));
+      if (keyword.length > 0) {
+        params.set('keyword', keyword);
+      }
+      if (category.length > 0) {
+        params.set('category', category);
+      }
+      if (difficulty.length > 0) {
+        params.set('difficulty', difficulty);
+      }
+      if (knowledgePoint.length > 0) {
+        params.set('knowledgePoint', knowledgePoint);
+      }
+      return params;
+    }
+
+    async function loadMetadata() {
+      const data = await request('/api/questions/metadata');
+      fillSelect('filterCategory', data.categories || [], '全部科目');
+      fillSelect('filterDifficulty', data.difficulties || [], '全部难度');
+      fillSelect('filterKnowledgePoint', data.knowledgePoints || [], '全部知识点');
+      fillSelect('wrongCategory', data.categories || [], '全部科目');
+    }
+
+    function fillSelect(id, items, placeholder) {
+      const currentValue = $(id).value;
+      $(id).innerHTML = [
+        `<option value="">${placeholder}</option>`,
+        ...items.map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`)
+      ].join('');
+      if (items.includes(currentValue)) {
+        $(id).value = currentValue;
+      }
+    }
+
+    async function loadQuestions() {
+      const data = await request(`/api/questions?${currentQuestionQuery().toString()}`);
+      questionState.page = data.page || 1;
+      questionState.pageSize = data.pageSize || questionState.pageSize;
+      questionState.totalPages = data.totalPages || 1;
+      questionState.totalCount = data.totalCount || 0;
+      window.questionCache = data.items;
+      $('questionRows').innerHTML = data.items.length === 0
+        ? `<tr><td colspan="8"><div class="empty">当前筛选条件下没有题目</div></td></tr>`
+        : data.items.map((item) => `
+        <tr>
+          <td><input type="checkbox" class="question-check" value="${item.id}" aria-label="选择题目 ${item.id}"></td>
+          <td>${item.id}</td>
+          <td><div class="question">${escapeHtml(item.question)}</div></td>
+          <td><span class="badge">${item.answer}</span></td>
+          <td>${escapeHtml(item.category || '')}</td>
+          <td>${escapeHtml(item.difficulty || '')}</td>
+          <td>${escapeHtml(item.knowledgePoint || '')}</td>
+          <td>
+            <button class="secondary" onclick="editQuestion(${item.id})">编辑</button>
+            <button class="secondary" onclick="addQuestionToPaperSet(${item.id})">加入试卷</button>
+            <button class="danger" onclick="deleteQuestion(${item.id})">删除</button>
+          </td>
+        </tr>
+      `).join('');
+      $('questionPageInfo').textContent = `第 ${questionState.page} / ${questionState.totalPages} 页，共 ${questionState.totalCount} 题`;
+      await loadSummary();
+    }
+
+    async function refreshQuestionAdminData() {
+      await loadMetadata();
+      await loadQuestions();
+    }
+
+    async function applyQuestionFilters() {
+      questionState.page = 1;
+      await loadQuestions();
+    }
+
+    async function resetQuestionFilters() {
+      $('filterKeyword').value = '';
+      $('filterCategory').value = '';
+      $('filterDifficulty').value = '';
+      $('filterKnowledgePoint').value = '';
+      $('pageSize').value = '20';
+      questionState.page = 1;
+      await loadQuestions();
+    }
+
+    async function prevQuestionPage() {
+      if (questionState.page <= 1) {
+        return;
+      }
+      questionState.page -= 1;
+      await loadQuestions();
+    }
+
+    async function nextQuestionPage() {
+      if (questionState.page >= questionState.totalPages) {
+        return;
+      }
+      questionState.page += 1;
+      await loadQuestions();
+    }
+
+    function parseQuestionIds(text) {
+      return text
+        .split(/[^0-9]+/)
+        .map((item) => Number(item))
+        .filter((item) => Number.isInteger(item) && item > 0);
+    }
+
+    function uniqueQuestionIds(ids) {
+      return Array.from(new Set(ids));
+    }
+
+    function findCachedQuestion(questionId) {
+      return (window.questionCache || []).find((question) => question.id === questionId) || null;
+    }
+
+    function syncPaperSetQuestionIds() {
+      $('paperSetQuestionIds').value = paperSetSelectedQuestions.map((item) => item.id).join(', ');
+    }
+
+    function renderPaperSetSelectedQuestions() {
+      $('paperSetSelectedCount').textContent = String(paperSetSelectedQuestions.length);
+      $('paperSetSelectedQuestions').innerHTML = paperSetSelectedQuestions.length === 0
+        ? '<div class="empty">暂未选择题目</div>'
+        : paperSetSelectedQuestions.map((item, index) => `
+          <div class="selected-question">
+            <strong>${index + 1}</strong>
+            <div>
+              <p>${escapeHtml(item.question || `题目 ${item.id}`)}</p>
+              <small>ID ${item.id} · ${escapeHtml(item.category || '未分类')} · ${escapeHtml(item.difficulty || '未标注')} · ${escapeHtml(item.knowledgePoint || '未标注')}</small>
+            </div>
+            <button class="danger tiny" onclick="removePaperSetQuestion(${item.id})">移除</button>
+          </div>
+        `).join('');
+    }
+
+    function setPaperSetSelectedQuestions(items) {
+      const seen = new Set();
+      paperSetSelectedQuestions = items.filter((item) => {
+        if (!item || !Number.isInteger(Number(item.id)) || seen.has(Number(item.id))) {
+          return false;
+        }
+        seen.add(Number(item.id));
+        return true;
+      }).map((item) => ({
+        id: Number(item.id),
+        question: item.question || '',
+        category: item.category || '',
+        difficulty: item.difficulty || '',
+        knowledgePoint: item.knowledgePoint || ''
+      }));
+      syncPaperSetQuestionIds();
+      renderPaperSetSelectedQuestions();
+    }
+
+    function addQuestionsToPaperSet(items) {
+      setPaperSetSelectedQuestions([...paperSetSelectedQuestions, ...items]);
+    }
+
+    function removePaperSetQuestion(questionId) {
+      setPaperSetSelectedQuestions(paperSetSelectedQuestions.filter((item) => item.id !== questionId));
+      showMessage('paperSetMessage', `已移除题目 ${questionId}，当前试卷共 ${paperSetSelectedQuestions.length} 题`);
+    }
+
+    function selectedQuestionsFromIds(ids) {
+      return ids.map((id) => {
+        const cached = findCachedQuestion(id);
+        return cached || { id, question: `题目 ${id}`, category: '', difficulty: '', knowledgePoint: '' };
+      });
+    }
+
+    function resetPaperSetForm() {
+      $('paperSetId').value = '';
+      $('paperSetTitle').value = '';
+      $('paperSetDescription').value = '';
+      setPaperSetSelectedQuestions([]);
+    }
+
+    function addQuestionToPaperSet(questionId) {
+      addQuestionsToPaperSet(selectedQuestionsFromIds([questionId]));
+      showMessage('paperSetMessage', `已加入题目 ${questionId}，当前试卷共 ${paperSetSelectedQuestions.length} 题`);
+      document.querySelector('#paperSetEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function checkedQuestionIds() {
+      return Array.from(document.querySelectorAll('.question-check:checked'))
+        .map((node) => Number(node.value))
+        .filter((item) => Number.isInteger(item) && item > 0);
+    }
+
+    function toggleCurrentPageQuestions(checked) {
+      document.querySelectorAll('.question-check').forEach((node) => {
+        node.checked = checked;
+      });
+    }
+
+    function addCheckedQuestionsToPaperSet() {
+      const checkedIds = checkedQuestionIds();
+      if (checkedIds.length === 0) {
+        showMessage('paperSetMessage', '请先在题库列表中勾选题目', true);
+        return;
+      }
+      addQuestionsToPaperSet(selectedQuestionsFromIds(checkedIds));
+      showMessage('paperSetMessage', `已批量加入 ${checkedIds.length} 题，当前试卷共 ${paperSetSelectedQuestions.length} 题`);
+      document.querySelector('#paperSetEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function loadPaperSets() {
+      const data = await request('/api/admin/paper-sets');
+      paperSetCache = data.items || [];
+      $('paperSetRows').innerHTML = paperSetCache.length === 0
+        ? `<tr><td colspan="5"><div class="empty">暂无固定试卷，可从题库列表选择题目后保存</div></td></tr>`
+        : paperSetCache.map((item) => `
+          <tr>
+            <td>${item.paperId}</td>
+            <td>${escapeHtml(item.title)}</td>
+            <td>${escapeHtml(item.description || '')}</td>
+            <td><span class="badge">${item.questionCount} 题</span></td>
+            <td>
+              <button class="secondary" onclick="editPaperSet(${item.paperId})">编辑</button>
+              <button class="danger" onclick="deletePaperSet(${item.paperId})">删除</button>
+            </td>
+          </tr>
+        `).join('');
+    }
+
+    async function editPaperSet(paperId) {
+      const item = paperSetCache.find((paper) => paper.paperId === paperId);
+      if (!item) {
+        return;
+      }
+      $('paperSetId').value = item.paperId;
+      $('paperSetTitle').value = item.title;
+      $('paperSetDescription').value = item.description || '';
+      const detail = await request('/api/papers/generate', {
+        method: 'POST',
+        body: JSON.stringify({ mode: 'fixed', paperId })
+      });
+      setPaperSetSelectedQuestions(detail.items || []);
+      document.querySelector('#paperSetEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function savePaperSet() {
+      try {
+        const visualIds = paperSetSelectedQuestions.map((item) => item.id);
+        const manualIds = parseQuestionIds($('paperSetQuestionIds').value);
+        const questionIds = uniqueQuestionIds([...visualIds, ...manualIds]);
+        const saved = await request('/api/admin/paper-sets', {
+          method: 'POST',
+          body: JSON.stringify({
+            paperId: Number($('paperSetId').value || 0),
+            title: $('paperSetTitle').value.trim(),
+            description: $('paperSetDescription').value.trim(),
+            questionIds
+          })
+        });
+        showMessage('paperSetMessage', `固定试卷已保存：${saved.title}，共 ${saved.questionCount} 题，忽略无效题号 ${saved.ignoredCount} 个`);
+        $('paperSetId').value = saved.paperId;
+        await loadPaperSets();
+      } catch (err) {
+        showMessage('paperSetMessage', `保存固定试卷失败：${err.message}`, true);
+      }
+    }
+
+    async function deletePaperSet(paperId) {
+      if (!confirm(`确认删除固定试卷 ${paperId}？该操作不会删除题库中的题目。`)) {
+        return;
+      }
+      try {
+        await request(`/api/admin/paper-sets/${paperId}`, { method: 'DELETE' });
+        showMessage('paperSetMessage', `固定试卷 ${paperId} 已删除`);
+        await loadPaperSets();
+      } catch (err) {
+        showMessage('paperSetMessage', `删除固定试卷失败：${err.message}`, true);
+      }
+    }
+
+    function editQuestion(id) {
+      const item = (window.questionCache || []).find((question) => question.id === id);
+      if (item) {
+        fillQuestionForm(item);
+      }
+    }
+
+    async function saveQuestion() {
+      try {
+        const saved = await request('/api/questions', {
+          method: 'POST',
+          body: JSON.stringify(questionPayloadFromForm())
+        });
+        showMessage('questionMessage', `题目 ${saved.id} 已保存`);
+        resetQuestionForm();
+        await refreshQuestionAdminData();
+      } catch (err) {
+        showMessage('questionMessage', `保存失败：${err.message}`, true);
+      }
+    }
+
+    async function deleteQuestion(id) {
+      if (!confirm(`确认删除题目 ${id}？`)) {
+        return;
+      }
+      await request(`/api/questions/${id}`, { method: 'DELETE' });
+      await refreshQuestionAdminData();
+    }
+
+    async function clearQuestions() {
+      if (!confirm('确认清空全部题库？该操作会影响手机端试卷生成。')) {
+        return;
+      }
+      await request('/api/questions', { method: 'DELETE' });
+      questionState.page = 1;
+      await refreshQuestionAdminData();
+    }
+
+    async function importQuestions() {
+      try {
+        if (!confirm('确认替换整个题库？该操作会先清空当前题库，再导入新题库。')) {
+          return;
+        }
+        const items = JSON.parse($('bulkJson').value);
+        const result = await request('/api/questions/import', {
+          method: 'POST',
+          body: JSON.stringify(items)
+        });
+        showMessage('questionMessage', `导入完成：成功 ${result.importedCount} 题，忽略 ${result.ignoredCount} 条`);
+        $('bulkJson').value = '';
+        questionState.page = 1;
+        await refreshQuestionAdminData();
+      } catch (err) {
+        showMessage('questionMessage', `导入失败：${err.message}`, true);
+      }
+    }
+
+    async function appendQuestions() {
+      try {
+        const items = JSON.parse($('bulkJson').value);
+        const result = await request('/api/questions/append', {
+          method: 'POST',
+          body: JSON.stringify(items)
+        });
+        showMessage('questionMessage', `增量添加完成：新增/覆盖 ${result.importedCount} 题，忽略 ${result.ignoredCount} 条`);
+        $('bulkJson').value = '';
+        questionState.page = 1;
+        await refreshQuestionAdminData();
+      } catch (err) {
+        showMessage('questionMessage', `增量添加失败：${err.message}`, true);
+      }
+    }
+
+    async function exportQuestions() {
+      try {
+        const params = currentQuestionQuery();
+        params.delete('page');
+        params.delete('pageSize');
+        const data = await request(`/api/questions/export?${params.toString()}`);
+        const blob = new Blob([JSON.stringify(data.items, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `408题库导出_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showMessage('questionMessage', `已导出 ${data.items.length} 题`);
+      } catch (err) {
+        showMessage('questionMessage', `导出失败：${err.message}`, true);
+      }
+    }
+
+    async function exportQpackQuestions() {
+      try {
+        const params = currentQuestionQuery();
+        params.delete('page');
+        params.delete('pageSize');
+        const data = await request(`/api/questions/qpack/export?${params.toString()}`);
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `408压缩题库_${new Date().toISOString().slice(0, 10)}.qpack.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showMessage('questionMessage', `压缩题库已导出：${data.questionCount} 题，原始 ${data.originalByteLength} 字节，压缩 ${data.compressedByteLength} 字节`);
+      } catch (err) {
+        showMessage('questionMessage', `压缩导出失败：${err.message}`, true);
+      }
+    }
+
+    async function exportQpackBinaryQuestions() {
+      try {
+        const params = currentQuestionQuery();
+        params.delete('page');
+        params.delete('pageSize');
+        const response = await fetch(`/api/questions/qpack/export-binary?${params.toString()}`);
+        if (!response.ok) {
+          const payload = await response.json().catch(() => ({}));
+          throw new Error(payload.error || `HTTP ${response.status}`);
+        }
+        const blob = await response.blob();
+        const questionCount = response.headers.get('X-Qpack-Question-Count') || '-';
+        const originalBytes = response.headers.get('X-Qpack-Original-Bytes') || '-';
+        const compressedBytes = response.headers.get('X-Qpack-Compressed-Bytes') || blob.size;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `408压缩题库_${new Date().toISOString().slice(0, 10)}.qpack`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showMessage('questionMessage', `二进制压缩题库已导出：${questionCount} 题，原始 ${originalBytes} 字节，压缩 ${compressedBytes} 字节`);
+      } catch (err) {
+        showMessage('questionMessage', `二进制压缩导出失败：${err.message}`, true);
+      }
+    }
+
+    function selectedQpackFile() {
+      const input = $('qpackFile');
+      if (!input.files || input.files.length === 0) {
+        throw new Error('请先选择 .qpack 或 .qpack.json 文件');
+      }
+      return input.files[0];
+    }
+
+    async function importQpackQuestions(shouldReplace) {
+      try {
+        if (shouldReplace && !confirm('确认替换整个题库？该操作会先清空当前题库，再导入压缩题库。')) {
+          return;
+        }
+        const file = selectedQpackFile();
+        let result;
+        if (file.name.toLowerCase().endsWith('.qpack')) {
+          const response = await fetch(`/api/questions/qpack/import-binary?replace=${shouldReplace ? '1' : '0'}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/octet-stream' },
+            body: await file.arrayBuffer()
+          });
+          const payload = await response.json();
+          if (!response.ok) {
+            throw new Error(payload.error || JSON.stringify(payload));
+          }
+          result = payload;
+        } else {
+          const text = await file.text();
+          const payload = JSON.parse(text);
+          result = await request(`/api/questions/qpack/import?replace=${shouldReplace ? '1' : '0'}`, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+        }
+        showMessage('questionMessage', `压缩导入完成：成功 ${result.importedCount} 题，忽略 ${result.ignoredCount} 条，模式 ${result.mode}`);
+        $('qpackFile').value = '';
+        questionState.page = 1;
+        await refreshQuestionAdminData();
+      } catch (err) {
+        showMessage('questionMessage', `压缩导入失败：${err.message}`, true);
+      }
+    }
+
+    async function loadUsers() {
+      const data = await request('/api/users');
+      $('userRows').innerHTML = data.items.map((item) => `
+        <tr>
+          <td>${item.id}</td>
+          <td>${escapeHtml(item.nickname)}</td>
+          <td><span class="badge">${escapeHtml(item.loginProvider || 'nickname')}</span></td>
+          <td>${escapeHtml(item.note || '')}</td>
+          <td>${item.recordCount}</td>
+          <td>${item.bestScore}</td>
+          <td>${escapeHtml(item.latestSubmittedAt || '-')}</td>
+          <td><button class="danger" onclick="deleteUser(${item.id})">删除</button></td>
+        </tr>
+      `).join('');
+      await loadSummary();
+    }
+
+    async function saveUser() {
+      try {
+        const saved = await request('/api/users', {
+          method: 'POST',
+          body: JSON.stringify({
+            nickname: $('nickname').value,
+            note: $('note').value
+          })
+        });
+        showMessage('userMessage', `用户 ${saved.nickname} 已保存`);
+        $('nickname').value = '';
+        $('note').value = '';
+        await loadUsers();
+      } catch (err) {
+        showMessage('userMessage', `保存失败：${err.message}`, true);
+      }
+    }
+
+    async function deleteUser(id) {
+      if (!confirm('确认删除该用户维护记录？成绩记录不会被删除。')) {
+        return;
+      }
+      await request(`/api/users/${id}`, { method: 'DELETE' });
+      await loadUsers();
+    }
+
+    function currentRecordQuery() {
+      const params = new URLSearchParams();
+      const keyword = $('recordKeyword').value.trim();
+      recordState.pageSize = Number($('recordPageSize').value || 10);
+      params.set('page', String(recordState.page));
+      params.set('pageSize', String(recordState.pageSize));
+      if (keyword.length > 0) {
+        params.set('keyword', keyword);
+      }
+      return params;
+    }
+
+    async function loadRecords() {
+      const data = await request(`/api/admin/records?${currentRecordQuery().toString()}`);
+      recordState.page = data.page || 1;
+      recordState.pageSize = data.pageSize || recordState.pageSize;
+      recordState.totalPages = data.totalPages || 1;
+      recordState.totalCount = data.totalCount || 0;
+      $('recordRows').innerHTML = data.items.length === 0
+        ? `<tr><td colspan="8"><div class="empty">暂无作答记录</div></td></tr>`
+        : data.items.map((item) => `
+        <tr>
+          <td>${item.id}</td>
+          <td>${escapeHtml(item.nickname)}</td>
+          <td>${item.totalCount}</td>
+          <td>${item.correctCount}</td>
+          <td>${item.wrongCount}</td>
+          <td>${item.unansweredCount}</td>
+          <td><span class="badge">${item.score}</span></td>
+          <td>${escapeHtml(item.submittedAt || '-')}</td>
+        </tr>
+      `).join('');
+      $('recordPageInfo').textContent = `第 ${recordState.page} / ${recordState.totalPages} 页，共 ${recordState.totalCount} 条`;
+    }
+
+    async function applyRecordFilters() {
+      recordState.page = 1;
+      await loadRecords();
+    }
+
+    async function resetRecordFilters() {
+      $('recordKeyword').value = '';
+      $('recordPageSize').value = '10';
+      recordState.page = 1;
+      await loadRecords();
+    }
+
+    async function prevRecordPage() {
+      if (recordState.page <= 1) {
+        return;
+      }
+      recordState.page -= 1;
+      await loadRecords();
+    }
+
+    async function nextRecordPage() {
+      if (recordState.page >= recordState.totalPages) {
+        return;
+      }
+      recordState.page += 1;
+      await loadRecords();
+    }
+
+    function currentWrongQuery() {
+      const params = new URLSearchParams();
+      const keyword = $('wrongKeyword').value.trim();
+      const category = $('wrongCategory').value;
+      wrongState.pageSize = Number($('wrongPageSize').value || 10);
+      params.set('page', String(wrongState.page));
+      params.set('pageSize', String(wrongState.pageSize));
+      if (keyword.length > 0) {
+        params.set('keyword', keyword);
+      }
+      if (category.length > 0) {
+        params.set('category', category);
+      }
+      return params;
+    }
+
+    async function loadWrongSummary() {
+      const data = await request(`/api/admin/wrong-summary?${currentWrongQuery().toString()}`);
+      wrongState.page = data.page || 1;
+      wrongState.pageSize = data.pageSize || wrongState.pageSize;
+      wrongState.totalPages = data.totalPages || 1;
+      wrongState.totalCount = data.totalCount || 0;
+      $('wrongRows').innerHTML = data.items.length === 0
+        ? `<tr><td colspan="8"><div class="empty">暂无错题统计</div></td></tr>`
+        : data.items.map((item) => `
+        <tr>
+          <td>${item.questionId}</td>
+          <td><div class="question">${escapeHtml(item.questionText)}</div></td>
+          <td>${escapeHtml(item.category || '')}</td>
+          <td>${escapeHtml(item.difficulty || '')}</td>
+          <td>${escapeHtml(item.knowledgePoint || '')}</td>
+          <td><span class="badge">${item.wrongCount}</span></td>
+          <td>${item.userCount}</td>
+          <td>${escapeHtml(item.latestSubmittedAt || '-')}</td>
+        </tr>
+      `).join('');
+      $('wrongPageInfo').textContent = `第 ${wrongState.page} / ${wrongState.totalPages} 页，共 ${wrongState.totalCount} 题`;
+    }
+
+    async function applyWrongFilters() {
+      wrongState.page = 1;
+      await loadWrongSummary();
+    }
+
+    async function resetWrongFilters() {
+      $('wrongKeyword').value = '';
+      $('wrongCategory').value = '';
+      $('wrongPageSize').value = '10';
+      wrongState.page = 1;
+      await loadWrongSummary();
+    }
+
+    async function prevWrongPage() {
+      if (wrongState.page <= 1) {
+        return;
+      }
+      wrongState.page -= 1;
+      await loadWrongSummary();
+    }
+
+    async function nextWrongPage() {
+      if (wrongState.page >= wrongState.totalPages) {
+        return;
+      }
+      wrongState.page += 1;
+      await loadWrongSummary();
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    async function boot() {
+      try {
+        $('apiBase').textContent = `API: ${location.origin}`;
+        await loadSummary();
+        await refreshQuestionAdminData();
+        await loadPaperSets();
+        await loadUsers();
+        await loadRecords();
+        await loadWrongSummary();
+      } catch (err) {
+        alert(`后台初始化失败：${err.message}`);
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

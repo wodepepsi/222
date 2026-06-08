@@ -1,0 +1,13 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/Import",
+    "pages/PaperCenter",
+    "pages/Quiz",
+    "pages/Result",
+    "pages/Ranking",
+    "pages/History",
+    "pages/WrongBook",
+    "pages/Analysis"
+  ]
+}

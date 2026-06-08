@@ -1,0 +1,16 @@
+{
+  "name": "cxpp2-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend service for the HarmonyOS 408 quiz training system.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
